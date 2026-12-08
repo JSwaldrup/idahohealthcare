@@ -103,16 +103,26 @@ map.createPane("labels");
 map.getPane("labels").style.zIndex = 650;
 map.getPane("labels").style.pointerEvents = "none";
 
+// const placeLabels = L.tileLayer(
+//   "https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png",
+//   {
+//     subdomains: "abcd",
+//     maxZoom: 20,
+//     opacity: 0.9,
+//     pane: "labels",
+//     attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+//   }
+// );
+
 const placeLabels = L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png",
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
   {
-    subdomains: "abcd",
-    maxZoom: 20,
+    maxZoom: 19,
     opacity: 0.9,
     pane: "labels",
-    attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+    attribution: "Labels &copy; Esri"
   }
-);
+  );
 
 const hrrLabelLayer = L.layerGroup(); // don't add by default
 
